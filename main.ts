@@ -35,10 +35,14 @@ const OUT = "/output/entry.txt";
 
 // The gate allows 1 to 20 characters of UTF-8 text, not only whitespace.
 // "Eden" is 4 characters; enforce the bound here so a future edit to the
-// word cannot silently break the gate.
+// word cannot silently break the gate. The brief also requires a single
+// word with no spaces, so any whitespace inside the word fails outright.
 const chars = [...WORD];
 if (chars.length < 1 || chars.length > 20 || !/\S/.test(WORD)) {
   throw new Error(`word fails the gate: ${JSON.stringify(WORD)}`);
+}
+if (/\s/.test(WORD)) {
+  throw new Error(`word must be a single word with no spaces: ${JSON.stringify(WORD)}`);
 }
 
 mkdirSync(dirname(OUT), { recursive: true });
